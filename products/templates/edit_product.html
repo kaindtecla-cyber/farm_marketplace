@@ -1,0 +1,12 @@
+<h2>Edit Product</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" value="{{ product.name }}"><br>
+    <textarea name="description">{{ product.description }}</textarea><br>
+    <input type="number" name="price" value="{{ product.price }}"><br>
+    <input type="number" name="quantity" value="{{ product.quantity }}"><br>
+
+    <button type="submit">Save Changes</button>
+</form>

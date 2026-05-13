@@ -1,0 +1,40 @@
+<h1>Farmer Dashboard</h1>
+<h2>Total Earnings: ${{ total_earnings }}</h2>
+<h2>Your Products</h2>
+
+{% for product in products %}
+    <div style="border:1px solid black; margin:10px; padding:10px;">
+        <h3>{{ product.name }}</h3>
+        <p>Stock: {{ product.quantity }}</p>
+    </div>
+{% empty %}
+    <p>No products yet</p>
+{% endfor %}
+
+<hr>
+
+<h2>Orders on Your Products</h2>
+<h2>Orders on Your Products</h2>
+
+{% for order in orders %}
+    <div style="border:1px solid black; margin:10px; padding:10px;">
+        <p>Product: {{ order.product.name }}</p>
+        <p>Buyer: {{ order.buyer.username }}</p>
+        <p>Quantity: {{ order.quantity }}</p>
+        <p>Total: ${{ order.quantity }} × ${{ order.product.price }}</p>
+        <p>Status: <strong>{{ order.status }}</strong></p>
+
+        <!-- Update Status -->
+        <form method="POST" action="{% url 'update_order_status' order.id %}">
+            {% csrf_token %}
+            <select name="status">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="delivered">Delivered</option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+
+    </div>
+    <p>No orders yet</p>
+{% endfor %}

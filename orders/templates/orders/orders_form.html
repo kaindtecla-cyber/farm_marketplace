@@ -1,0 +1,10 @@
+<h1>Order {{ product.name }}</h1>
+<h2>{{ message }}</h2>
+<a href="/">Go back</a>
+
+<form action="{% url'place_order'product_id}"
+method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Order</button>
+</form>

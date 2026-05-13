@@ -1,0 +1,67 @@
+{% block content %}
+
+
+<h1>Checkout Page Working ✅</h1>
+
+{% endblock %}
+<h1>💳 Checkout</h1>
+
+<div class="product-card">
+
+    <h2>Order Summary</h2>
+
+    {% for item in cart_items %}
+
+        <p>
+            {{ item.product.name }}
+            × {{ item.quantity }}
+        </p>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>Total: ${{ total }}</h2>
+
+</div>
+
+<br>
+
+<div class="product-card">
+
+    <h2>Payment Simulation</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="text"
+               placeholder="Card Number"
+               required
+               style="width:100%; padding:10px; margin-bottom:10px;">
+
+        <input type="text"
+               placeholder="Card Holder"
+               required
+               style="width:100%; padding:10px; margin-bottom:10px;">
+
+        <input type="text"
+               placeholder="CVV"
+               required
+               style="width:100%; padding:10px; margin-bottom:10px;">
+
+        <button class="btn" type="submit">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>
+
+<style>
+    .product-card {
+        border: 1px solid #20b832;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+</style>

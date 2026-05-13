@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .orders-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .order-details {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🛒 My Orders</h1>
+
+    {% if orders %}
+        <div class="orders-container">
+
+            {% for order in orders %}
+                <div class="order-card">
+
+                    <div class="product-name">
+                        {{ order.product.name }}
+                    </div>
+
+                    <div class="order-details">
+                        Quantity: {{ order.quantity }}
+                    </div>
+
+                    <div class="order-details">
+                        Price: ${{ order.product.price }}
+                    </div>
+
+                    <div class="order-details">
+                        Date: {{ order.created_at }}
+                    </div>
+
+                    <!-- Status -->
+                    <span class="status 
+                        {% if order.status == 'Pending' %}pending{% else %}completed{% endif %}">
+                        {{ order.status }}
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="btn">View Details</a>
+
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <div class="empty">
+            <h3>No orders yet 😢</h3>
+            <p>Start shopping to see your orders here.</p>
+            <h3>{{ order.product.name }}</h3>
+            <p>Quantity: {{ order.quantity }}</p>
+            <p>Status: <strong>{{ order.status }}</strong></p>
+            <p>Date: {{ order.ordered_at }}</p>
+           
+        </div>
+    {% endif %}
+    <h3>{{ order.product.name }}</h3>
+    <p>Quantity: {{ order.quantity }}</p>
+    <p>Status: <strong>{{ order.status }}</strong></p>
+    <p>Date: {{ order.ordered_at }}</p>
+
+</body>
+</html>
